@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>tend</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="desirestyle.css">
+  <style>
+    #soundToggle {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      height: 120px;
+      width: auto;
+      cursor: pointer;
+      z-index: 10;
+    }
+    #soundToggle img {
+      height: 100%;
+      width: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- button typing display -->
+  <main id="displayArea">
+    <div id="buttonsRow"></div>
+    <p class="hint" id="hint">start typing</p>
+  </main>
+
+  <!-- hidden input to capture keystrokes -->
+  <input id="textInput" style="position:fixed;opacity:0;pointer-events:none;">
+
+  <!-- background canvas (tree) -->
+  <div class="wrapper">
+    <canvas id="c"></canvas>
+  </div>
+
+  <!-- dandelion sound toggle -->
+  <div id="soundToggle">
+    <img src="dandelion.gif">
+  </div>
+
+  <!-- desire cursor trail -->
+  <div class="grid"><p class="grid__item">desire</p></div>
+
+  <!-- tend button -->
+  <button id="cta" onclick="document.getElementById('textInput').focus()">TEND</button>
+
+  <!-- scripts -->
+  <script src="buttonThreads.js"></script>
+  <script src="js/button.js"></script>
+  <script src="js/draw.js"></script>
+  <script src="js/input.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="desirescript.js"></script>
+  <script src="script.js"></script>
+  <script>
+    const audio = new Audio('I_Am_Water.mp3');
+    document.getElementById('soundToggle').addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+      } else {
+        audio.pause();
+      }
+        textInput.focus(); 
+    });
+  </script>
+
+</body>
+</html>
+<!--pixel art generator from cathy dolle https://ko-fi.com/s/6704f21e57-->

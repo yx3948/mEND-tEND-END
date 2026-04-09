@@ -1,0 +1,28 @@
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.grid__item {
+  height: 60px;
+  width: 60px;
+  opacity: 0;
+   font-family: arial;
+  color: blue;
+  transition: opacity 2s ease 0.4s;
+}
+
+.grid__item:hover {
+  opacity: 1;
+   font-family: arial;
+  color: blue;
+  transition: opacity 0.2s ease;
+}
+
+/* Global Styles */
+body {
+  height: 100vh;
+}
